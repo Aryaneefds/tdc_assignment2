@@ -24,7 +24,7 @@ export default function LoginPage() {
         "true"
       );
 
-      navigate("/dashboard");
+      navigate("/");
 
     } else {
 

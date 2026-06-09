@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api } from "../api/clientApi";
+import AppLayout from "../components/AppLayout"
 
 interface Match {
   _id: string;
@@ -67,6 +68,7 @@ export default function SentMatchesPage() {
   }
 
   return (
+    <AppLayout>
     <div className="max-w-5xl mx-auto p-8">
 
       <h1
@@ -135,5 +137,7 @@ export default function SentMatchesPage() {
       </div>
 
     </div>
+
+    </AppLayout>
   );
 }

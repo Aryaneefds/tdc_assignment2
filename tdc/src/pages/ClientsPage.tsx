@@ -8,6 +8,27 @@ const ClientsPage = () => {
   const [clients, setClients] =
     useState<Client[]>([]);
 
+      const [page, setPage] = useState(1);
+
+      const PAGE_SIZE = 10;
+      const startIndex =
+  (page - 1) * PAGE_SIZE;
+
+const endIndex =
+  startIndex + PAGE_SIZE;
+
+const currentClients =
+  clients.slice(
+    startIndex,
+    endIndex
+  );
+
+const totalPages =
+  Math.ceil(
+    clients.length /
+    PAGE_SIZE
+  );
+
   const [loading, setLoading] =
     useState(true);
 
@@ -69,7 +90,7 @@ const ClientsPage = () => {
         gap-4"
       >
 
-        {clients.map(client => (
+        {currentClients.map(client => (
 
           <div
             key={client._id}
@@ -122,6 +143,56 @@ const ClientsPage = () => {
           </div>
 
         ))}
+
+        <div
+  className="
+  flex
+  justify-center
+  items-center
+  gap-4
+  mt-8
+  "
+>
+
+  <button
+    onClick={() =>
+      setPage(page - 1)
+    }
+    disabled={page === 1}
+    className="
+    px-4
+    py-2
+    bg-gray-200
+    rounded
+    disabled:opacity-50
+    "
+  >
+    Previous
+  </button>
+
+  <span>
+    Page {page} of {totalPages}
+  </span>
+
+  <button
+    onClick={() =>
+      setPage(page + 1)
+    }
+    disabled={
+      page === totalPages
+    }
+    className="
+    px-4
+    py-2
+    bg-gray-200
+    rounded
+    disabled:opacity-50
+    "
+  >
+    Next
+  </button>
+
+</div>
 
       </div>
 

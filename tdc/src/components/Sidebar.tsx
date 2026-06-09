@@ -1,62 +1,129 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+export default function Sidebar() {
 
-export default function Sidebar(){
+  const navigate = useNavigate();
+
+const handleLogout = () => {
+
+  localStorage.removeItem(
+    "isAuthenticated"
+  );
+
+  navigate("/login");
+};
 
   return (
 
     <div
       className="
-        w-64
-        min-h-screen
-        bg-slate-900
-        text-white
-        p-6
+      fixed
+      left-0
+      top-0
+      h-screen
+      w-64
+      bg-slate-900
+      text-white
+      p-6
+      flex
+      flex-col
       "
     >
 
       <h1
         className="
-          text-2xl
-          font-bold
-          mb-8
+        text-3xl
+        font-bold
+        mb-10
         "
       >
         TDC
       </h1>
 
-      <div
+      <nav
         className="
-          flex
-          flex-col
-          gap-4
+        flex
+        flex-col
+        gap-3
         "
       >
 
-        <Link to="/dashboard">
+        <Link
+          to="/"
+          className="
+          p-3
+          rounded
+          hover:bg-slate-800
+          "
+        >
           Dashboard
         </Link>
 
-        <Link to="/">
+        <Link
+          to="/clients"
+          className="
+          p-3
+          rounded
+          hover:bg-slate-800
+          "
+        >
           Clients
         </Link>
 
-        <Link to="/matches">
+        <Link
+          to="/matches"
+          className="
+          p-3
+          rounded
+          hover:bg-slate-800
+          "
+        >
           Sent Matches
         </Link>
 
-      </div>
+      </nav>
 
-      <div
-        className="
-          absolute
-          bottom-8
-        "
-      >
-        Matchmaker
-        <br />
-        Aryan
-      </div>
+      <div className="mt-auto">
 
+  <div
+    className="
+    border-t
+    border-slate-700
+    pt-4
+    "
+  >
+
+    <p className="font-semibold">
+      Matchmaker
+    </p>
+
+    <p
+      className="
+      text-sm
+      text-slate-400
+      mb-4
+      "
+    >
+      tdc123
+    </p>
+
+    <button
+      onClick={handleLogout}
+      className="
+      w-full
+      bg-red-600
+      hover:bg-red-700
+      text-white
+      py-2
+      rounded
+      "
+    >
+      Logout
+    </button>
+
+  </div>
+
+</div>
     </div>
+
   );
 }
